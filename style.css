@@ -1,0 +1,112 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0f0f1a;
+  margin: 0;
+  padding: 0;
+  color: #e0e0ff;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #1a1a2e;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+}
+
+h1, h2 {
+  color: #00ffe7;
+  margin-bottom: 10px;
+  text-shadow: 0 0 5px #00ffe7;
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 16px;
+  border: 1px solid #555;
+  border-radius: 6px;
+  font-size: 16px;
+  background-color: #2c2c3c;
+  color: #fff;
+}
+
+button {
+  background-color: #ff00c8;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 10px #ff00c8;
+}
+
+button:hover {
+  background-color: #c800a6;
+  box-shadow: 0 0 15px #ff00c8;
+}
+
+p#account-msg, p#book-msg {
+  font-weight: bold;
+  margin-top: -10px;
+  margin-bottom: 20px;
+  color: #ffcc00;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  background-color: #1f1f2f;
+  color: #fff;
+}
+
+table th, table td {
+  padding: 10px;
+  border-bottom: 1px solid #444;
+}
+
+table th {
+  background-color: #29293f;
+  color: #00ffe7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.book {
+  background-color: #1a1a2e;
+  border: 1px solid #444;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.1);
+}
+
+.book h3 {
+  margin-top: 0;
+  color: #ffcc00;
+  text-shadow: 0 0 3px #ffcc00;
+}
+
+.book p {
+  margin: 6px 0;
+  color: #ccc;
+}
+
+.book button {
+  background-color: #ff0040;
+  box-shadow: 0 0 10px #ff0040;
+}
+
+.book button:hover {
+  background-color: #cc0033;
+  box-shadow: 0 0 15px #ff0040;
+}

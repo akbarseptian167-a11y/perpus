@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panel Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Panel Admin</h1>
+
+    <!-- Statistik -->
+    <p>Total login: <span id="login-count"></span></p>
+    <p>Total peminjaman: <span id="borrow-count"></span></p>
+
+    <!-- Tambah Akun -->
+    <h2>➕ Tambah Akun Baru</h2>
+    <input type="text" id="new-username" placeholder="Username baru" />
+    <input type="password" id="new-password" placeholder="Password baru" />
+    <select id="new-role">
+      <option value="pengguna">Pengguna</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button onclick="addAccount()">Tambah Akun</button>
+    <p id="account-msg"></p>
+
+    <!-- Tambah Buku -->
+    <h2>📚 Tambah Buku Baru</h2>
+    <input type="text" id="new-title" placeholder="Judul buku" />
+    <input type="text" id="new-author" placeholder="Penulis buku" />
+    <button onclick="addBook()">Tambah Buku</button>
+    <p id="book-msg"></p>
+
+    <!-- Riwayat Peminjaman -->
+    <h2>📖 Riwayat Peminjaman</h2>
+    <table style="width:100%; text-align:left;">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Judul Buku</th>
+          <th>Tanggal Pinjam</th>
+          <th>Tenggat</th>
+        </tr>
+      </thead>
+      <tbody id="borrowed-table"></tbody>
+    </table>
+
+    <!-- Semua Buku -->
+    <h2>🗑️ Semua Buku</h2>
+    <div id="admin-book-list" class="grid"></div>
+  </div>
+
+  <script src="books.js"></script>
+  <script>
+    // Statistik
+    document.getElementById("login-count").textContent = localStorage.getItem("loginCount") || "0";
+    document.getElementById("borrow-count").textContent = localStorage.getItem("totalBorrowers") || "0";
+
+    // Tampilkan riwayat peminjaman
+    const borrowed = JSON.parse(localStorage.getItem("borrowedBooks")) || [];
+    const table = document.getElementById("borrowed-table");
+    borrowed.forEach(record => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${record.borrower}</td>
+        <td>${record.title}</td>
+        <td>${record.borrowedAt}</td>
+        <td>${record.deadline}</td>
+      `;
+      table.appendChild(row);
+    });
+
+    // Tambah akun baru
+    function addAccount() {
+      const username = document.getElementById("new-username").value.trim().toLowerCase();
+      const password = document.getElementById("new-password").value.trim();
+      const role = document.getElementById("new-role").value;
+
+      if (!username || !password) {
+        document.getElementById("account-msg").textContent = "❌ Isi semua data akun!";
+        return;
+      }
+
+      let accounts = JSON.parse(localStorage.getItem("accounts")) || [];
+      if (accounts.some(acc => acc.username === username)) {
+        document.getElementById("account-msg").textContent = "⚠️ Username sudah digunakan!";
+        return;
+      }
+
+      accounts.push({ username, password, role });
+      localStorage.setItem("accounts", JSON.stringify(accounts));
+      document.getElementById("account-msg").textContent = "✅ Akun berhasil ditambahkan!";
+    }
+
+    // Tambah buku baru
+    function addBook() {
+      const title = document.getElementById("new-title").value.trim();
+      const author = document.getElementById("new-author").value.trim();
+      if (!title || !author) {
+        document.getElementById("book-msg").textContent = "❌ Isi semua data buku!";
+        return;
+      }
+
+      let books = JSON.parse(localStorage.getItem("books")) || [];
+      books.push({ id: Date.now(), title, author, available: true });
+      localStorage.setItem("books", JSON.stringify(books));
+      document.getElementById("book-msg").textContent = "✅ Buku berhasil ditambahkan!";
+      loadAdminBooks();
+    }
+
+    // Tampilkan semua buku + tombol hapus
+    function loadAdminBooks() {
+      const container = document.getElementById("admin-book-list");
+      container.innerHTML = "";
+      const books = JSON.parse(localStorage.getItem("books")) || [];
+      books.forEach(book => {
+        const div = document.createElement("div");
+        div.className = "book";
+        div.innerHTML = `
+          <h3>${book.title}</h3>
+          <p>Penulis: ${book.author}</p>
+          <p>Status: ${book.available ? "Tersedia" : "Dipinjam"}</p>
+          <button onclick="deleteBook(${book.id})">🗑️ Hapus</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Hapus buku
+    function deleteBook(id) {
+      let books = JSON.parse(localStorage.getItem("books")) || [];
+      books = books.filter(book => book.id !== id);
+      localStorage.setItem("books", JSON.stringify(books));
+      loadAdminBooks();
+      alert("✅ Buku berhasil dihapus!");
+    }
+
+    // Jalankan saat halaman dimuat
+    loadAdminBooks();
+  </script>
+</body>
+</html>

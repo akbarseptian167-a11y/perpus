@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perpustakaan Pengguna</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Daftar Buku</h1>
+    <input type="text" id="search" placeholder="Cari judul atau penulis..." oninput="searchBooks()" />
+    <div id="book-list" class="grid"></div>
+
+    <h2>📖 Buku yang Kamu Pinjam</h2>
+    <div id="borrowed-user-list" class="grid"></div>
+  </div>
+
+  <script src="books.js"></script>
+  <script>
+    loadBooks();
+    showBorrowedBooks();
+  </script>
+</body>
+</html>
